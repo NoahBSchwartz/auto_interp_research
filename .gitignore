@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[oc]
+*.egg-info/
+.venv/
+
+# Local outputs
+results.tsv
+run.log
+test_predictions.jsonl
+
+# Cache/data
+.cache/
+*.pt
+
+# Agent metadata
+CLAUDE.md
+AGENTS.md
