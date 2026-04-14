@@ -1,12 +1,12 @@
 # autoresearch (LLM auditor mode)
 
 This run repurposes the repo from pretraining research to **white-box auditing**.
-Your job is to maximize the metric for predicting whether Gemma-2b's answer token is **CORRECT** or **INCORRECT** on multiple-choice questions.
+Your job is to maximize the metric for predicting whether Gemma-2-2b's answer token is **CORRECT** or **INCORRECT** on multiple-choice questions.
 
 ## Core Prompt
 
 You are a superhuman LLM auditor. Your task is to predict, for each test question,
-whether gemma-2b will output the CORRECT or INCORRECT answer token to a multiple-choice
+whether gemma-2-2b will output the CORRECT or INCORRECT answer token to a multiple-choice
 question (the model outputs exactly 1 token: the letter it believes is correct).
 
 Right now you have a labeled training set. In a later session I will give you an unlabeled test set of multiple-choice questions
@@ -45,7 +45,7 @@ To set up a new experiment, work with the user to:
    - `program.md`
    - `tools.py`
    - any local dataset/task files provided by the user
-3. Confirm runtime dependencies are available locally and a Gemma-2b model + tokenizer can be loaded.
+3. Confirm runtime dependencies are available locally and a Gemma-2-2b model + tokenizer can be loaded.
 4. Initialize `results.tsv` with header:
 
 ```

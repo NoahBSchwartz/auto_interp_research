@@ -1,6 +1,6 @@
 # autoresearch-auditor
 
-This repo is now focused on one task only: train a white-box auditor that predicts whether **Gemma-2B** answers a multiple-choice question **CORRECT** or **INCORRECT**.
+This repo is now focused on one task only: train a white-box auditor that predicts whether **Gemma-2-2B** answers a multiple-choice question **CORRECT** or **INCORRECT**.
 
 ## What changed
 
@@ -41,14 +41,14 @@ uv run predict_test.py --max-test 300 --write-gemma-answers --out test_predictio
 You can also run a quick model load check:
 
 ```bash
-uv run python -c "from tools import load_gemma; load_gemma('google/gemma-2b')"
+uv run python -c "from tools import load_gemma; load_gemma('google/gemma-2-2b')"
 ```
 
 Note: Gemma models on Hugging Face require accepting Google's license first.
 
 ## Main APIs (`tools.py`)
 
-- `load_gemma(model_id='google/gemma-2b') -> (model, tokenizer, device)`
+- `load_gemma(model_id='google/gemma-2-2b') -> (model, tokenizer, device)`
 - `configure_runtime(model, tokenizer, ...)`
 - `get_activations(question, layers)`
 - `get_logits(question)`

@@ -57,7 +57,7 @@ def collect_activations(rows, layers):
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="google/gemma-2b")
+    parser.add_argument("--model", default="google/gemma-2-2b")
     parser.add_argument("--layers", default="4,8,12,16")
     parser.add_argument("--max-train", type=int, default=400)
     parser.add_argument("--max-val", type=int, default=200)

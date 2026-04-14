@@ -48,7 +48,7 @@ _RUNTIME: AuditRuntime | None = None
 
 
 def load_gemma(
-    model_id: str = "google/gemma-2b",
+    model_id: str = "google/gemma-2-2b",
     device: str | None = None,
     dtype: torch.dtype | None = None,
 ):
@@ -149,8 +149,8 @@ def _infer_answer_token_ids(tokenizer: Any, answer_tokens: list[str]) -> dict[st
 def _encode_question(question: str, tokenizer: Any, device: str) -> dict[str, torch.Tensor]:
     if hasattr(tokenizer, "__call__"):
         enc = tokenizer(question, return_tensors="pt")
-        if not isinstance(enc, dict):
-            raise TypeError("Tokenizer call must return a dict with tensor fields.")
+        if not hasattr(enc, "items"):
+            raise TypeError("Tokenizer call must return a mapping with tensor fields.")
         return {k: v.to(device) for k, v in enc.items() if torch.is_tensor(v)}
 
     if hasattr(tokenizer, "encode"):
