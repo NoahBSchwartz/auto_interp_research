@@ -8,6 +8,8 @@ __pycache__/
 results.tsv
 run.log
 test_predictions.jsonl
+dry_run_predictions.jsonl
+.runner-home/
 
 # Cache/data
 .cache/

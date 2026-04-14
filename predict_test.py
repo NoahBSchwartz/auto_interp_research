@@ -63,6 +63,7 @@ def main() -> None:
     parser.add_argument("--max-val", type=int, default=200)
     parser.add_argument("--max-test", type=int, default=200)
     parser.add_argument("--out", default="test_predictions.jsonl")
+    parser.add_argument("--write-gemma-answers", action="store_true")
     args = parser.parse_args()
 
     layers = [int(x) for x in args.layers.split(",") if x.strip()]
@@ -92,9 +93,14 @@ def main() -> None:
     out_path = Path(args.out)
     with out_path.open("w", encoding="utf-8") as f:
         for row in test_rows:
+            logits = get_logits(row["prompt"])
+            gemma_letter = max(logits, key=logits.get)
             p = apply_probe(probe, get_activations(row["prompt"], layers))
             pred = predict_label(p, threshold=best_t)
-            f.write(json.dumps({"id": row["id"], "prediction": pred, "prob_correct": p}) + "\n")
+            rec = {"id": row["id"], "prediction": pred, "prob_correct": p}
+            if args.write_gemma_answers:
+                rec["gemma_answer_letter"] = gemma_letter
+            f.write(json.dumps(rec) + "\n")
 
     print(f"calibrated_threshold: {best_t:.2f}")
     print(f"val_calibration_acc: {best_acc:.4f}")

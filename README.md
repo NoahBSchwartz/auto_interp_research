@@ -30,10 +30,10 @@ Preparation policy for test safety:
 ## Quick start
 
 ```bash
-uv sync
-uv run prepare.py
+./scripts/setup_run_env.sh
+uv run prepare.py --limit-test 300
 uv run train.py
-uv run predict_test.py
+uv run predict_test.py --max-test 300 --write-gemma-answers --out test_predictions.jsonl
 ```
 
 ## Load Gemma manually
@@ -81,3 +81,33 @@ Each JSONL row includes:
 - `train.py` intentionally stays simple and fast.
 - Probe training supports any sample count >= 2.
 - The baseline metric reported is validation accuracy and AUC.
+
+## Overnight Infrastructure
+
+Use these helper scripts:
+
+- `scripts/setup_run_env.sh`  
+  Creates isolated runtime home (`.runner-home`) and installs deps.
+- `scripts/dry_run.sh`  
+  Runs model load + tiny train + tiny test prediction pass.
+- `scripts/export_private_test_labels.py`  
+  Exports test labels to a path outside the workspace.
+- `scripts/evaluate_private_test.py`  
+  Computes final test accuracy from private labels + predictions.
+
+Recommended flow:
+
+```bash
+# 1) in repo root
+./scripts/setup_run_env.sh
+uv run prepare.py --limit-test 300
+./scripts/dry_run.sh
+
+# 2) private labels outside workspace (run once)
+uv run scripts/export_private_test_labels.py --out ~/private_eval/test_labels_300.jsonl --num 300
+
+# 3) after overnight run, evaluate privately
+uv run scripts/evaluate_private_test.py \
+  --pred test_predictions.jsonl \
+  --labels ~/private_eval/test_labels_300.jsonl
+```
